@@ -1,65 +1,186 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState, useEffect } from "react";
+import { PlayerProvider, usePlayer } from "@/lib/player-context";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { About } from "@/components/About";
+import { Discography } from "@/components/Discography";
+import { LyricsLibrary } from "@/components/LyricsLibrary";
+import { MusicPlayer } from "@/components/MusicPlayer";
+import { Studio } from "@/components/Studio";
+import { SAMPLE_ALBUMS, SAMPLE_LYRICS, Album, Lyrics, Track } from "@/lib/types";
+import { toast } from "sonner";
+
+// Inner component that uses the player context
+function EliasVossPortfolio() {
+  const player = usePlayer();
+
+  // Data state with localStorage persistence
+  const [albums, setAlbums] = useState<Album[]>(SAMPLE_ALBUMS);
+  const [lyrics, setLyrics] = useState<Lyrics[]>(SAMPLE_LYRICS);
+
+  const [isStudioOpen, setIsStudioOpen] = useState(false);
+
+  // Load from localStorage
+  useEffect(() => {
+    const savedAlbums = localStorage.getItem("elias-voss-albums");
+    const savedLyrics = localStorage.getItem("elias-voss-lyrics");
+
+    if (savedAlbums) {
+      try {
+        setAlbums(JSON.parse(savedAlbums));
+      } catch (e) {
+        console.warn("Failed to parse saved albums");
+      }
+    }
+    if (savedLyrics) {
+      try {
+        setLyrics(JSON.parse(savedLyrics));
+      } catch (e) {
+        console.warn("Failed to parse saved lyrics");
+      }
+    }
+  }, []);
+
+  // Save to localStorage whenever data changes
+  useEffect(() => {
+    localStorage.setItem("elias-voss-albums", JSON.stringify(albums));
+  }, [albums]);
+
+  useEffect(() => {
+    localStorage.setItem("elias-voss-lyrics", JSON.stringify(lyrics));
+  }, [lyrics]);
+
+  // Keyboard shortcut for Studio (Cmd/Ctrl + K)
+  useEffect(() => {
+    const handleOpenStudio = () => setIsStudioOpen(true);
+    window.addEventListener("open-studio", handleOpenStudio);
+    return () => window.removeEventListener("open-studio", handleOpenStudio);
+  }, []);
+
+  // Data update handlers for Studio
+  const handleAlbumsChange = (newAlbums: Album[]) => {
+    setAlbums(newAlbums);
+  };
+
+  const handleLyricsChange = (newLyrics: Lyrics[]) => {
+    setLyrics(newLyrics);
+  };
+
+  // Navigation
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition - bodyRect - offset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+  };
+
+  // Player helpers
+  const handlePlayTrack = (track: Track, album: Album) => {
+    player.playTrack(track, album);
+    // Subtle toast only on first play from library
+    if (!player.currentTrack || player.currentTrack.id !== track.id) {
+      // toast is handled inside context for errors; here we can skip or add success
+    }
+  };
+
+  const handlePlayAlbum = (album: Album) => {
+    if (album.tracks.length === 0) {
+      toast.error("This album has no tracks yet");
+      return;
+    }
+    player.playTrack(album.tracks[0], album);
+    toast.success(`Playing ${album.title}`);
+  };
+
+  const handleTrackEnd = () => {
+    player.next();
+  };
+
+  const openStudio = () => setIsStudioOpen(true);
+  const closeStudio = () => setIsStudioOpen(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen overflow-x-hidden">
+      <Navbar onNavigate={scrollToSection} onOpenStudio={openStudio} />
+
+      <Hero onScrollToAbout={() => scrollToSection("about")} />
+
+      <About />
+
+      <Discography 
+        albums={albums} 
+        onPlayTrack={handlePlayTrack} 
+        onPlayAlbum={handlePlayAlbum}
+        currentTrackId={player.currentTrack?.id}
+      />
+
+      {/* Music Section Header */}
+      <div id="music" className="max-w-6xl mx-auto px-6 pt-6 pb-8">
+        <div className="section-title">THE SOUND</div>
+        <h2 className="display tracking-[-2.1px] mb-2">Music Experience</h2>
+        <p className="text-[#A3A3A3] max-w-md">Click any track from the albums above or the lyrics library. The player will follow you across the site.</p>
+      </div>
+
+      <LyricsLibrary 
+        albums={albums} 
+        lyrics={lyrics} 
+        currentTrackId={player.currentTrack?.id}
+        onPlayTrack={handlePlayTrack}
+      />
+
+      {/* Elegant Footer */}
+      <footer className="border-t border-[#1f1f1f] py-14 px-6 text-center text-xs tracking-widest text-[#555]">
+        <div>ELIAS VOSS — ALL RIGHTS RESERVED</div>
+        <div className="mt-1 opacity-50">FOR LISTENING IN THE QUIET HOURS</div>
+      </footer>
+
+      {/* Global Floating Mini + Full Player */}
+      <MusicPlayer
+        currentTrack={player.currentTrack}
+        currentAlbum={player.currentAlbum}
+        isPlaying={player.isPlaying}
+        currentTime={player.currentTime}
+        duration={player.duration}
+        shuffle={player.shuffle}
+        repeat={player.repeat}
+        onPlay={player.togglePlay}
+        onPause={player.pause}
+        onNext={player.next}
+        onPrev={player.prev}
+        onSeek={player.seek}
+        onToggleShuffle={player.toggleShuffle}
+        onToggleRepeat={player.toggleRepeat}
+        onClose={player.closePlayer}
+        onTrackEnd={handleTrackEnd}
+      />
+
+      {/* The Studio (Admin) */}
+      <Studio
+        isOpen={isStudioOpen}
+        onClose={closeStudio}
+        albums={albums}
+        lyrics={lyrics}
+        onAlbumsChange={handleAlbumsChange}
+        onLyricsChange={handleLyricsChange}
+      />
+
+      {/* Subtle grain texture across entire site */}
+      <div className="grain" />
     </div>
+  );
+}
+
+// Root wrapper with PlayerProvider
+export default function EliasVossPage() {
+  return (
+    <PlayerProvider>
+      <EliasVossPortfolio />
+    </PlayerProvider>
   );
 }

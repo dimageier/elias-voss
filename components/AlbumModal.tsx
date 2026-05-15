@@ -47,6 +47,22 @@ export function AlbumModal({ album, isOpen, onClose, onPlayTrack, onPlayAlbum, c
                   >
                     <Play size={16} /> PLAY ENTIRE ALBUM
                   </button>
+
+                  {/* Apple Music deep link */}
+                  <a
+                    href={
+                      album.id === "alb_es" 
+                        ? "https://music.apple.com/us/album/the-eternal-son/1888783993"
+                        : album.id === "alb_pt"
+                        ? "https://music.apple.com/us/album/the-paradise-trinity/1888892129"
+                        : "https://music.apple.com/us/artist/dimitri-geier/1879197040"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-lux w-full mt-3 py-[14px] flex items-center justify-center gap-2 text-sm tracking-[1px] border-[#C9A962]/60 text-[#C9A962]"
+                  >
+                    LISTEN ON APPLE MUSIC ↗
+                  </a>
                 </div>
 
                 {/* Details + Tracklist */}

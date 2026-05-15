@@ -1,27 +1,28 @@
-# Elias Voss — Official Portfolio
+# Dimitri Geier — Official Portfolio
 
-A stunning, ultra-sophisticated cinematic portfolio website for world-class musician and composer **Elias Voss**.
+A cinematic, ultra-refined portfolio for **Dimitri Geier**, Fort Lauderdale-based AI artist creating generative music, lyrics, and music videos inspired by *The Urantia Book* and released on Urantian Beats.
 
-**Live Site:** https://dimageier.github.io/elias-voss
+**Live Site:** https://dimageier.github.io/elias-voss  
+**Apple Music:** https://music.apple.com/us/artist/dimitri-geier/1879197040
 
 ## Features
 
-- Deep cinematic dark theme with elegant gold (#C9A962) accents
-- Fully functional global music player with mini + immersive full-screen experience
-- 5 original albums with beautiful artwork and 20+ tracks (demo audio)
-- Searchable lyrics library with elegant full-view reader
-- Private "Studio" (Cmd/Ctrl + K) — password `voss2026` — for live CRUD management with localStorage persistence
-- Smooth Framer Motion animations, micro-interactions, and keyboard shortcuts (Space, Arrow keys)
-- Fully responsive and production-optimized static site
+- Deep cinematic dark luxury theme with gold #C9A962 accents
+- Fully functional global music player (mini + immersive full-screen with waveform visualizer)
+- 5 real 2026 albums with authentic track titles from Dimitri Geier’s discography
+- Searchable Lyrics & Meditations library with original AI-generated poetic texts
+- Private Studio (`Cmd/Ctrl + K`) — password `geier2026` — full CRUD for albums, tracks, and lyrics with localStorage persistence
+- Smooth Framer Motion animations, micro-interactions, keyboard shortcuts (Space / Arrow keys)
+- Prominent Apple Music deep links in Navbar and every album modal
+- Fully responsive, static-export ready for GitHub Pages
 
 ## Tech Stack
 
-- Next.js 16 (App Router + Static Export)
-- TypeScript
-- Tailwind CSS
+- Next.js 16 (App Router + `output: 'export'`)
+- TypeScript + Tailwind CSS
 - Framer Motion
-- Radix UI Dialog + Sonner toasts
-- Lucide React icons
+- Radix Dialog + Sonner
+- Lucide React
 
 ## Getting Started
 
@@ -38,36 +39,28 @@ Visit http://localhost:3002
 npm run build:pages
 ```
 
-The site is statically exported to the `out/` directory.
+Outputs to `out/`.
 
 ## Deployment
 
-This site is automatically deployed to GitHub Pages via GitHub Actions on every push to `main`.
+Automatic via GitHub Actions on push to `main` (see `.github/workflows/deploy.yml`).
 
-The workflow:
-1. Builds the site with `GITHUB_PAGES=true`
-2. Uploads the `out/` folder
-3. Deploys to GitHub Pages
-
-### Manual deployment (if needed)
-
-```bash
-npm run build:pages
-npx gh-pages -d out
-```
+The workflow sets `GITHUB_PAGES=true`, builds the static site, and deploys via the official GitHub Pages action.
 
 ## Studio Access
 
-Press **Cmd/Ctrl + K** (or click "ENTER STUDIO") and use the access code:
+Press **Cmd/Ctrl + K** (or click **ENTER THE STUDIO**).
 
-> **voss2026**
+Access code:
 
-Inside the Studio you can create, edit, and delete albums, tracks, and lyrics. All changes persist in your browser.
+> **geier2026**
 
-## License
+All changes (new albums, tracks, lyrics) are saved to localStorage and survive refresh.
 
-Personal artistic portfolio. All music, lyrics, and design © Elias Voss.
+## About the Artist
+
+Dimitri Geier generates music and visuals using advanced AI models. His work is deeply informed by the cosmology of *The Urantia Book* — the Paradise Trinity, the Eternal Son, the Infinite Spirit, and the nature of Deity. Releases appear on the Urantian Beats label (DistroKid).
 
 ---
 
-*Sound that lingers long after the last note fades.*
+*AI-generated sonic architectures. Music, lyrics, and visuals born from the infinite.*

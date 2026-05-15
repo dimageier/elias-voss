@@ -36,7 +36,7 @@ export function Vinyl({
         whileHover={{ scale: 1.015 }}
       >
         <div className="vinyl-label">
-          <span>EV</span>
+          <span>DG</span>
         </div>
       </motion.div>
       {/* Subtle outer ring highlight */}

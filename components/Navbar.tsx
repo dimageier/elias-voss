@@ -31,7 +31,7 @@ export function Navbar({ onNavigate, onOpenStudio }: NavbarProps) {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="font-serif text-xl tracking-[3px] text-[#F4F4F4] hover:text-[#C9A962] transition-colors"
         >
-          ELIAS VOSS
+          DIMITRI GEIER
         </button>
 
         {/* Desktop Nav */}
@@ -45,6 +45,14 @@ export function Navbar({ onNavigate, onOpenStudio }: NavbarProps) {
               {item.label}
             </button>
           ))}
+          <a 
+            href="https://music.apple.com/us/artist/dimitri-geier/1879197040" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="gold-link text-[#C9A962] hover:text-[#D4B87A] flex items-center gap-1 text-xs tracking-[1px] uppercase"
+          >
+            Apple Music ↗
+          </a>
         </div>
 
         {/* Studio Button + Mobile Menu */}
@@ -72,6 +80,14 @@ export function Navbar({ onNavigate, onOpenStudio }: NavbarProps) {
               {item.label}
             </button>
           ))}
+          <a 
+            href="https://music.apple.com/us/artist/dimitri-geier/1879197040" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="block text-[#C9A962] pt-2"
+          >
+            APPLE MUSIC ↗
+          </a>
           <button 
             onClick={() => { onOpenStudio(); setMobileOpen(false); }} 
             className="flex items-center gap-2 text-[#C9A962] pt-3 border-t border-white/10"

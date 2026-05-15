@@ -51,14 +51,14 @@ export function Hero({ onScrollToAbout }: HeroProps) {
 
       {/* Main Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl">
-        <div className="mb-4 text-[11px] tracking-[5px] text-[#C9A962]">EST. 2017</div>
+        <div className="mb-4 text-[11px] tracking-[5px] text-[#C9A962]">URANTIAN BEATS • 2026</div>
         
         <h1 className="font-serif text-[78px] md:text-[108px] leading-[0.86] tracking-[-4.8px] text-[#F8F1E3] mb-6">
-          ELIAS VOSS
+          DIMITRI GEIER
         </h1>
         
         <p className="max-w-[620px] mx-auto text-[17px] md:text-[19px] text-[#C3B8A3] font-light tracking-[-0.2px] leading-tight mb-14">
-          Sound that lingers long after the last note fades.
+          AI-generated sonic architectures. Music, lyrics, and visuals born from the infinite.
         </p>
 
         {/* Decorative Vinyl */}

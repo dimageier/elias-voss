@@ -28,14 +28,14 @@ const ebGaramond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Elias Voss | Composer & Recording Artist",
-  description: "Official portfolio of Elias Voss — composer, pianist, and sonic architect. Explore the discography, immersive sound worlds, and intimate lyrics of an artist whose music lingers long after the final note.",
+  title: "Dimitri Geier | AI-Generated Music & Visuals",
+  description: "Official portfolio of Dimitri Geier — Fort Lauderdale-based AI artist creating generative music, lyrics, and music videos inspired by The Urantia Book. Explore the discography on Urantian Beats.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Elias Voss | Composer & Recording Artist",
-    description: "Sound that lingers long after the last note fades.",
+    title: "Dimitri Geier | AI-Generated Music & Visuals",
+    description: "Making AI music and music videos. Urantian Beats, 2026.",
     url: "https://dimageier.github.io/elias-voss",
     images: [{ url: "https://picsum.photos/id/1016/1200/630" }],
   },

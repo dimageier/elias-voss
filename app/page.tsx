@@ -13,7 +13,7 @@ import { SAMPLE_ALBUMS, SAMPLE_LYRICS, Album, Lyrics, Track } from "@/lib/types"
 import { toast } from "sonner";
 
 // Inner component that uses the player context
-function EliasVossPortfolio() {
+function DimitriGeierPortfolio() {
   const player = usePlayer();
 
   // Data state with localStorage persistence
@@ -24,8 +24,8 @@ function EliasVossPortfolio() {
 
   // Load from localStorage
   useEffect(() => {
-    const savedAlbums = localStorage.getItem("elias-voss-albums");
-    const savedLyrics = localStorage.getItem("elias-voss-lyrics");
+    const savedAlbums = localStorage.getItem("dimitri-geier-albums");
+    const savedLyrics = localStorage.getItem("dimitri-geier-lyrics");
 
     if (savedAlbums) {
       try {
@@ -45,11 +45,11 @@ function EliasVossPortfolio() {
 
   // Save to localStorage whenever data changes
   useEffect(() => {
-    localStorage.setItem("elias-voss-albums", JSON.stringify(albums));
+    localStorage.setItem("dimitri-geier-albums", JSON.stringify(albums));
   }, [albums]);
 
   useEffect(() => {
-    localStorage.setItem("elias-voss-lyrics", JSON.stringify(lyrics));
+    localStorage.setItem("dimitri-geier-lyrics", JSON.stringify(lyrics));
   }, [lyrics]);
 
   // Keyboard shortcut for Studio (Cmd/Ctrl + K)
@@ -136,7 +136,7 @@ function EliasVossPortfolio() {
 
       {/* Elegant Footer */}
       <footer className="border-t border-[#1f1f1f] py-14 px-6 text-center text-xs tracking-widest text-[#555]">
-        <div>ELIAS VOSS — ALL RIGHTS RESERVED</div>
+        <div>DIMITRI GEIER — URANTIAN BEATS • 2026</div>
         <div className="mt-1 opacity-50">FOR LISTENING IN THE QUIET HOURS</div>
       </footer>
 
@@ -177,10 +177,10 @@ function EliasVossPortfolio() {
 }
 
 // Root wrapper with PlayerProvider
-export default function EliasVossPage() {
+export default function DimitriGeierPage() {
   return (
     <PlayerProvider>
-      <EliasVossPortfolio />
+      <DimitriGeierPortfolio />
     </PlayerProvider>
   );
 }

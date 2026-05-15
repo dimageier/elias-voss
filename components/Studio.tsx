@@ -6,7 +6,7 @@ import { X, Plus, Trash2, Edit2, Save, Music, BookOpen, Disc, Lock } from "lucid
 import { Album, Track, Lyrics } from "@/lib/types";
 import { toast } from "sonner";
 
-const STUDIO_PASSWORD = "voss2026";
+const STUDIO_PASSWORD = "geier2026";
 
 interface StudioProps {
   isOpen: boolean;
@@ -65,7 +65,7 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
       title: newAlbum.title,
       cover: newAlbum.cover,
       year: newAlbum.year,
-      description: newAlbum.description || "A new sonic landscape by Elias Voss.",
+      description: newAlbum.description || "A new generative work by Dimitri Geier — AI-assisted, Urantia-inspired.",
       tracks: [],
     };
     onAlbumsChange([...albums, album]);
@@ -221,7 +221,7 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
             </div>
             <div>
               <div className="font-serif text-2xl tracking-tight">THE STUDIO</div>
-              <div className="text-[10px] text-[#C9A962] tracking-[2px] -mt-1">ELIAS VOSS ARCHIVE</div>
+              <div className="text-[10px] text-[#C9A962] tracking-[2px] -mt-1">URANTIAN ARCHIVE</div>
             </div>
           </div>
           <button onClick={onClose} className="text-[#A3A3A3] hover:text-white p-2">
@@ -235,7 +235,7 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
             <div className="mb-8">
               <Music size={52} className="mx-auto text-[#C9A962] mb-6" />
               <div className="font-serif text-4xl tracking-[-1px] mb-3">Private Access</div>
-              <p className="text-[#A3A3A3] max-w-[340px]">Enter the access code to create and manage the Elias Voss archive.</p>
+              <p className="text-[#A3A3A3] max-w-[340px]">Enter the access code to create and manage the Dimitri Geier / Urantian Beats archive.</p>
             </div>
             
             <form onSubmit={handleLogin} className="w-full max-w-[300px]">

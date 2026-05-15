@@ -123,7 +123,7 @@ function DimitriGeierPortfolio() {
       {/* Music Section Header */}
       <div id="music" className="max-w-6xl mx-auto px-6 pt-6 pb-8">
         <div className="section-title">THE SOUND</div>
-        <h2 className="display tracking-[-2.1px] mb-2">Music Experience</h2>
+        <h2 className="display tracking-[-3px] mb-2">Music Experience</h2>
         <p className="text-[#A3A3A3] max-w-md">Click any track from the albums above or the lyrics library. The player will follow you across the site.</p>
       </div>
 

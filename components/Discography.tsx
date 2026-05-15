@@ -20,7 +20,7 @@ export function Discography({ albums, onPlayTrack, onPlayAlbum, currentTrackId }
       <div className="flex items-end justify-between mb-9">
         <div>
           <div className="section-title">CHAPTER II</div>
-          <h2 className="display tracking-[-2.1px]">Discography</h2>
+          <h2 className="display tracking-[-3px]">Discography</h2>
         </div>
         <div className="hidden md:block text-right text-xs text-[#777] max-w-[240px]">
           Five albums. Each a world unto itself.

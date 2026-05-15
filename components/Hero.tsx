@@ -53,7 +53,7 @@ export function Hero({ onScrollToAbout }: HeroProps) {
       <div className="relative z-10 text-center px-6 max-w-5xl">
         <div className="mb-4 text-[11px] tracking-[5px] text-[#C9A962]">URANTIAN BEATS • 2026</div>
         
-        <h1 className="font-serif text-[78px] md:text-[108px] leading-[0.86] tracking-[-4.8px] text-[#F8F1E3] mb-6">
+        <h1 className="font-display text-[78px] md:text-[108px] leading-[0.92] tracking-[-5.5px] text-[#FAFAFA] mb-6">
           DIMITRI GEIER
         </h1>
         

@@ -220,8 +220,8 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
               <Lock size={18} className="text-[#050505]" />
             </div>
             <div>
-              <div className="font-serif text-2xl tracking-tight">THE STUDIO</div>
-              <div className="text-[10px] text-[#C9A962] tracking-[2px] -mt-1">URANTIAN ARCHIVE</div>
+              <div className="font-display text-2xl tracking-tight">THE STUDIO</div>
+              <div className="text-[10px] text-[#00F0FF] tracking-[2px] -mt-1">URANTIAN ARCHIVE</div>
             </div>
           </div>
           <button onClick={onClose} className="text-[#A3A3A3] hover:text-white p-2">
@@ -233,8 +233,8 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
           /* PASSWORD GATE */
           <div className="flex flex-col items-center justify-center h-[calc(100vh-120px)] px-12 text-center">
             <div className="mb-8">
-              <Music size={52} className="mx-auto text-[#C9A962] mb-6" />
-              <div className="font-serif text-4xl tracking-[-1px] mb-3">Private Access</div>
+              <Music size={52} className="mx-auto text-[#00F0FF] mb-6" />
+              <div className="font-display text-4xl tracking-[-1.5px] mb-3">Private Access</div>
               <p className="text-[#A3A3A3] max-w-[340px]">Enter the access code to create and manage the Dimitri Geier / Urantian Beats archive.</p>
             </div>
             
@@ -304,14 +304,14 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
                             </div>
                           ) : (
                             <>
-                              <div className="font-medium tracking-tight">{album.title} <span className="text-[#C9A962] text-xs font-mono ml-1">{album.year}</span></div>
+                              <div className="font-medium tracking-tight">{album.title} <span className="text-[#00F0FF] text-xs font-mono ml-1">{album.year}</span></div>
                               <div className="text-xs text-[#777] line-clamp-2 mt-0.5">{album.description}</div>
                               <div className="text-[10px] text-[#555] mt-1">{album.tracks.length} TRACKS</div>
                             </>
                           )}
                         </div>
                         <div className="flex flex-col gap-1.5 text-[#777]">
-                          <button onClick={() => startEditAlbum(album)} className="p-2 hover:text-[#C9A962]"><Edit2 size={15} /></button>
+                          <button onClick={() => startEditAlbum(album)} className="p-2 hover:text-[#00F0FF]"><Edit2 size={15} /></button>
                           <button onClick={() => deleteAlbum(album.id)} className="p-2 hover:text-red-400"><Trash2 size={15} /></button>
                         </div>
                       </div>
@@ -344,7 +344,7 @@ export function Studio({ isOpen, onClose, albums, lyrics, onAlbumsChange, onLyri
                     {allTracks.length === 0 && <div className="text-[#555] py-6">No tracks yet. Add your first above.</div>}
                     {albums.map(album => (
                       <div key={album.id} className="mb-4">
-                        <div className="text-[#C9A962] text-xs tracking-widest mb-2 pl-1">{album.title.toUpperCase()}</div>
+                        <div className="text-[#00F0FF] text-xs tracking-widest mb-2 pl-1">{album.title.toUpperCase()}</div>
                         {album.tracks.map(track => (
                           <div key={track.id} className="flex items-center bg-[#0a0a0a] border border-[#222] rounded-lg px-5 py-3 mb-1.5">
                             <div className="flex-1">

@@ -54,7 +54,7 @@ export function LyricsLibrary({ albums, lyrics, currentTrackId, onPlayTrack }: L
     <section id="lyrics" className="max-w-6xl mx-auto px-6 pb-28 pt-4">
       <div className="mb-9">
         <div className="section-title">CHAPTER III</div>
-        <h2 className="display tracking-[-2px]">Lyrics Library</h2>
+        <h2 className="display tracking-[-3px]">Lyrics & Meditations</h2>
       </div>
 
       {/* Elegant Search */}

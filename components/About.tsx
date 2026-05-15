@@ -6,7 +6,7 @@ export function About() {
   return (
     <section id="about" className="max-w-6xl mx-auto px-6 pt-12 pb-24">
       <div className="section-title mb-3">CHAPTER I</div>
-      <h2 className="display tracking-[-2.4px] mb-14">About the Artist</h2>
+      <h2 className="display tracking-[-3px] mb-14">About the Artist</h2>
 
       <div className="grid md:grid-cols-12 gap-x-9 gap-y-10 items-start">
         {/* Portrait */}
@@ -18,7 +18,7 @@ export function About() {
               className="w-full h-full object-cover grayscale-[0.2]" 
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/75" />
-            <div className="absolute bottom-8 left-8 right-8 text-xs tracking-[3px] text-[#C9A962]">DIMITRI GEIER — FORT LAUDERDALE • 2026</div>
+            <div className="absolute bottom-8 left-8 right-8 text-xs tracking-[3px] text-[#00F0FF]">DIMITRI GEIER — FORT LAUDERDALE • 2026</div>
           </div>
         </div>
 

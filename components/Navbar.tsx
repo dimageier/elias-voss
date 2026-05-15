@@ -29,7 +29,7 @@ export function Navbar({ onNavigate, onOpenStudio }: NavbarProps) {
         {/* Logo */}
         <button 
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-serif text-xl tracking-[3px] text-[#F4F4F4] hover:text-[#C9A962] transition-colors"
+          className="font-display text-[21px] tracking-[-0.5px] text-[#FAFAFA] hover:text-[#00F0FF] transition-colors"
         >
           DIMITRI GEIER
         </button>
